@@ -1,0 +1,69 @@
+
+const form = document.getElementById("studentForm");
+const studentList = document.getElementById("studentList");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const roll = document.getElementById("roll").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const department = document.getElementById("department").value;
+    const year = document.getElementById("year").value;
+    const dob = document.getElementById("dob").value;
+
+    if (!name || !roll || !email || !mobile || !department || !year || !dob) {
+        alert("Please fill all the fields.");
+        return;
+    }
+
+    if (!/^[A-Za-z ]+$/.test(name)) {
+        alert("Please enter a valid student name.");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Mobile number must contain 10 digits.");
+        return;
+    }
+
+    if (new Date(dob) >= new Date()) {
+        alert("Date of birth must be in the past.");
+        return;
+    }
+
+    const row = document.createElement("tr");
+
+    const values = [name, roll, email, department, year, dob];
+
+    values.forEach(function (value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-btn";
+
+    deleteButton.addEventListener("click", function () {
+        row.remove();
+    });
+
+    actionCell.appendChild(deleteButton);
+    row.appendChild(actionCell);
+
+    studentList.appendChild(row);
+
+    alert("Student registered successfully!");
+
+    form.reset();
+});
